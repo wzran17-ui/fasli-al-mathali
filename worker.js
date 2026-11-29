@@ -1,17 +1,179 @@
-const COOKIE="fasli_session", DAYS=604800;
-const HTML="<!doctype html><html lang=\"ar\" dir=\"rtl\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>فصلي المثالي</title>\n<style>\n:root{--bg:#f3efe3;--card:#fffdf6;--ink:#123b40;--muted:#637b7c;--a:#08777b;--line:#d8e3df} [data-dark=\"1\"]{--bg:#071f27;--card:#0d3039;--ink:#e8fbf8;--muted:#a7c5c3;--a:#18b9b4;--line:#28515a}\n*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,sans-serif}.wrap{max-width:950px;margin:auto;padding:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0001;animation:up .45s both}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:12px;align-items:center}.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#064d59,#13c7bf);display:grid;place-items:center;color:white;font-size:28px}.hero{background:linear-gradient(120deg,#064d59,#0b8585);color:white;padding:24px;border-radius:24px}.hero h1{margin:0 0 6px}.muted{color:var(--muted)}button{border:0;border-radius:12px;padding:11px 15px;background:var(--a);color:white;font-weight:bold;cursor:pointer}input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}textarea{min-height:90px}table{border-collapse:collapse;width:100%;min-width:650px}td,th{border:1px solid var(--line);padding:10px;text-align:center}th{background:#a9dce4;color:#123b40}td:first-child{background:#d8eef0;color:#123b40;font-weight:bold}.scroll{overflow:auto}.hidden{display:none!important}.err{color:#d44}.item{padding:12px 0;border-bottom:1px solid var(--line);white-space:pre-wrap}.center{text-align:center}@media(max-width:600px){.head{align-items:flex-start}}\n</style><body><main class=\"wrap\">\n<section id=\"login\" class=\"card center\" style=\"max-width:430px;margin:8vh auto\"><div class=\"logo\" style=\"margin:auto\">⚛</div><h1>فصلي المثالي</h1><p class=\"muted\">الصف الثالث الثانوي العلمي</p><form id=\"lf\"><input id=\"pw\" type=\"password\" placeholder=\"كلمة مرور الفصل\" required><button>دخول إلى الفصل</button><p id=\"err\" class=\"err\"></p></form></section>\n<section id=\"app\" class=\"hidden\"><header class=\"head\"><div class=\"brand\"><div class=\"logo\">⚛</div><div><b style=\"font-size:24px\">فصلي المثالي</b><div class=\"muted\">الصف الثالث الثانوي العلمي · 2026/2027</div></div></div><div><button id=\"theme\">الوضع الليلي</button> <button id=\"out\">خروج</button></div></header>\n<div class=\"hero\"><h1>أهلاً بكم في فصلنا المثالي</h1><p>نتشارك المعرفة وننجح معاً.</p></div>\n<section class=\"card\"><h3>📅 جدول الحصص الأسبوعي</h3><div class=\"scroll\"><table><tr><th>اليوم</th><th>الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th><th>الخامسة</th><th>السادسة</th><th>السابعة</th></tr>\n<tr><td>الأحد</td><td>E</td><td>كيمياء</td><td>رياضيات</td><td>رياضيات</td><td>فيزياء</td><td>عربي</td><td>عربي</td></tr>\n<tr><td>الإثنين</td><td>رياضيات</td><td>فقه وحديث</td><td>أحياء</td><td>كيمياء</td><td>عربي</td><td>E</td><td>قرآن</td></tr>\n<tr><td>الثلاثاء</td><td>رياضيات</td><td>رياضيات</td><td>E</td><td>أحياء</td><td>إيمان</td><td>عربي</td><td>فيزياء</td></tr>\n<tr><td>الأربعاء</td><td>رياضيات</td><td>رياضيات</td><td>أحياء</td><td>كيمياء</td><td>عربي</td><td>E</td><td>سيرة</td></tr>\n<tr><td>الخميس</td><td>E</td><td>رياضيات</td><td>فيزياء</td><td>فيزياء</td><td>قرآن</td><td>—</td><td>—</td></tr></table></div></section>\n<div class=\"card\"><h3>📚 الملخصات</h3><form id=\"nf\"><input id=\"nt\" placeholder=\"عنوان الملخص\" required><select id=\"ns\"><option>رياضيات</option><option>فيزياء</option><option>كيمياء</option><option>أحياء</option><option>عربي</option><option>إنجليزي</option><option>إسلامية</option><option>أخرى</option></select><textarea id=\"nc\" placeholder=\"اكتب الملخص...\" required></textarea><button>نشر الملخص</button></form><div id=\"notes\"></div></div>\n<div class=\"card\"><h3>💬 المناقشة الصفية</h3><form id=\"pf\"><textarea id=\"pc\" placeholder=\"اكتب سؤالاً أو فكرة للنقاش...\" required></textarea><button>نشر المناقشة</button></form><div id=\"posts\"></div></div><p class=\"center muted\">فصلي المثالي · نتعلم معاً ونرتقي معاً</p></section></main>\n<script>\nconst $=x=>document.getElementById(x);let d={};async function api(path,method=\"GET\",body){let r=await fetch(\"/api/\"+path,{method,headers:{\"Content-Type\":\"application/json\"},body:body?JSON.stringify(body):undefined});let x=await r.json();if(!r.ok)throw Error(x.error||\"حدث خطأ\");return x}\nfunction esc(s){return String(s).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]))}\nasync function load(){d=await api(\"data\");$(\"notes\").innerHTML=d.notes.map(x=>`<div class=\"item\"><b>${esc(x.title)}</b> <small class=\"muted\">${esc(x.subject)}</small><p>${esc(x.content)}</p></div>`).join(\"\")||'<p class=\"muted\">لا توجد ملخصات بعد.</p>';$(\"posts\").innerHTML=d.posts.map(x=>`<div class=\"item\">${esc(x.content)}</div>`).join(\"\")||'<p class=\"muted\">لا توجد مناقشات بعد.</p>'}\nfunction enter(){$(\"login\").classList.add(\"hidden\");$(\"app\").classList.remove(\"hidden\");load().catch(e=>alert(e.message))}\n$(\"lf\").onsubmit=async e=>{e.preventDefault();try{await api(\"login\",\"POST\",{password:$(\"pw\").value});enter()}catch(x){$(\"err\").textContent=x.message}}\n$(\"out\").onclick=async()=>{await api(\"logout\",\"POST\",{});$(\"app\").classList.add(\"hidden\");$(\"login\").classList.remove(\"hidden\")}\n$(\"nf\").onsubmit=async e=>{e.preventDefault();try{await api(\"notes\",\"POST\",{title:$(\"nt\").value,subject:$(\"ns\").value,content:$(\"nc\").value});e.target.reset();await load()}catch(x){alert(x.message)}}\n$(\"pf\").onsubmit=async e=>{e.preventDefault();try{await api(\"posts\",\"POST\",{content:$(\"pc\").value});e.target.reset();await load()}catch(x){alert(x.message)}}\n$(\"theme\").onclick=()=>{let v=document.documentElement.getAttribute(\"data-dark\")===\"1\"?\"0\":\"1\";document.documentElement.setAttribute(\"data-dark\",v);localStorage.setItem(\"fasli-dark\",v)}\ndocument.documentElement.setAttribute(\"data-dark\",localStorage.getItem(\"fasli-dark\")||\"0\");\n(async()=>{try{await api(\"data\");enter()}catch{}})();\n</script></body></html>";
-function b64(b){let s="";for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function un64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-async function sig(v,k){let key=await crypto.subtle.importKey("raw",new TextEncoder().encode(k),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(v)))}
-async function token(k){let p=b64(new TextEncoder().encode(JSON.stringify({exp:Date.now()/1000+DAYS})));return p+"."+await sig(p,k)}
-async function auth(r,k){let c=r.headers.get("Cookie")||"",m=c.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="));if(!m)return false;let [p,s]=decodeURIComponent(m.slice(COOKIE.length+1)).split(".");if(!p||!s)return false;let e=await sig(p,k);if(s.length!==e.length)return false;let n=0;for(let i=0;i<s.length;i++)n|=s.charCodeAt(i)^e.charCodeAt(i);if(n)return false;try{return JSON.parse(new TextDecoder().decode(un64(p))).exp>Date.now()/1000}catch{return false}}
-const j=(x,status=200,h={})=>new Response(JSON.stringify(x),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff",...h}});
-const b=async r=>{try{return await r.json()}catch{return {}}}, clean=(x,n)=>String(x??"").trim().slice(0,n);
-export default {async fetch(r,e){let u=new URL(r.url);if(u.pathname==="/"||u.pathname==="/index.html")return new Response(HTML,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"}});if(!u.pathname.startsWith("/api/"))return new Response("Not found",{status:404});if(!e.DB||!e.CLASS_PASSWORD||!e.SESSION_SECRET)return j({error:"إعدادات الخادم غير مكتملة."},503);
-if(u.pathname==="/api/login"&&r.method==="POST"){let x=await b(r);if(clean(x.password,200)!==e.CLASS_PASSWORD)return j({error:"كلمة المرور غير صحيحة."},401);let t=await token(e.SESSION_SECRET);return j({ok:true},200,{"Set-Cookie":`${COOKIE}=${encodeURIComponent(t)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${DAYS}`})}
-if(u.pathname==="/api/logout"&&r.method==="POST")return j({ok:true},200,{"Set-Cookie":`${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`});
-if(!await auth(r,e.SESSION_SECRET))return j({error:"سجّل الدخول أولاً."},401);
-if(u.pathname==="/api/data"&&r.method==="GET"){let [n,p]=await Promise.all([e.DB.prepare("SELECT id,title,subject,content,created_at FROM notes ORDER BY id DESC LIMIT 100").all(),e.DB.prepare("SELECT id,content,created_at FROM posts ORDER BY id DESC LIMIT 100").all()]);return j({notes:n.results||[],posts:p.results||[]})}
-if(u.pathname==="/api/notes"&&r.method==="POST"){let x=await b(r),t=clean(x.title,100),s=clean(x.subject,40),c=clean(x.content,5000);if(!t||!c)return j({error:"أكمل عنوان الملخص ومحتواه."},400);await e.DB.prepare("INSERT INTO notes(title,subject,content,created_at) VALUES(?,?,?,?)").bind(t,s,c,Date.now()).run();return j({ok:true},201)}
-if(u.pathname==="/api/posts"&&r.method==="POST"){let x=await b(r),c=clean(x.content,2000);if(!c)return j({error:"اكتب نص المناقشة أولاً."},400);await e.DB.prepare("INSERT INTO posts(content,created_at) VALUES(?,?)").bind(c,Date.now()).run();return j({ok:true},201)}
-return j({error:"غير موجود"},404)}};
+const COOKIE = "fasli_session";
+const ADMIN_COOKIE = "fasli_admin";
+
+async function sha256(value) {
+  const data = new TextEncoder().encode(value);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+  });
+}
+function cookieValue(request, name) {
+  const raw = request.headers.get("Cookie") || "";
+  const item = raw.split(";").map(x => x.trim()).find(x => x.startsWith(name + "="));
+  return item ? decodeURIComponent(item.slice(name.length + 1)) : "";
+}
+function setCookie(name, value, maxAge = 60 * 60 * 24 * 7) {
+  return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+function clearCookie(name) {
+  return `${name}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+async function getSession(request, env, role = "student") {
+  const token = cookieValue(request, role === "admin" ? ADMIN_COOKIE : COOKIE);
+  if (!token) return null;
+  const tokenHash = await sha256(token);
+  const row = await env.DB.prepare(
+    "SELECT token_hash, role, last_seen FROM sessions WHERE token_hash = ? AND ended_at IS NULL"
+  ).bind(tokenHash).first();
+  if (!row || row.role !== role) return null;
+  return { tokenHash, row };
+}
+async function createSession(env, role) {
+  const token = crypto.randomUUID() + crypto.randomUUID();
+  const tokenHash = await sha256(token);
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT INTO sessions (token_hash, role, created_at, last_seen) VALUES (?, ?, ?, ?)"
+  ).bind(tokenHash, role, now, now).run();
+  return token;
+}
+async function requireStudent(request, env) {
+  const session = await getSession(request, env, "student");
+  if (!session) return null;
+  await env.DB.prepare("UPDATE sessions SET last_seen = ? WHERE token_hash = ?")
+    .bind(new Date().toISOString(), session.tokenHash).run();
+  return session;
+}
+async function api(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  if (request.method === "POST" && path === "/api/login") {
+    const body = await request.json().catch(() => ({}));
+    const username = String(body.username || "");
+    const password = String(body.password || "");
+    if (username !== (env.CLASS_USERNAME || "admire") || password !== (env.CLASS_PASSWORD || "admire")) {
+      return json({ error: "اسم المستخدم أو كلمة المرور غير صحيحة" }, 401);
+    }
+    const token = await createSession(env, "student");
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "set-cookie": setCookie(COOKIE, token),
+        "cache-control": "no-store"
+      }
+    });
+  }
+  if (request.method === "POST" && path === "/api/logout") {
+    const token = cookieValue(request, COOKIE);
+    if (token) {
+      const hash = await sha256(token);
+      await env.DB.prepare("UPDATE sessions SET ended_at = ?, last_seen = ? WHERE token_hash = ? AND ended_at IS NULL")
+        .bind(new Date().toISOString(), new Date().toISOString(), hash).run();
+    }
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: { "content-type": "application/json", "set-cookie": clearCookie(COOKIE), "cache-control": "no-store" }
+    });
+  }
+  if (request.method === "GET" && path === "/api/me") {
+    const session = await requireStudent(request, env);
+    return json({ authenticated: !!session });
+  }
+  if (path === "/api/ping" && request.method === "POST") {
+    const session = await requireStudent(request, env);
+    return session ? json({ ok: true }) : json({ error: "انتهت الجلسة" }, 401);
+  }
+  if (path === "/api/notes" && request.method === "GET") {
+    const session = await requireStudent(request, env);
+    if (!session) return json({ error: "سجّل الدخول أولاً" }, 401);
+    const { results } = await env.DB.prepare("SELECT id, title, subject, body, created_at FROM notes ORDER BY id DESC LIMIT 100").all();
+    return json({ items: results || [] });
+  }
+  if (path === "/api/notes" && request.method === "POST") {
+    const session = await requireStudent(request, env);
+    if (!session) return json({ error: "سجّل الدخول أولاً" }, 401);
+    const b = await request.json().catch(() => ({}));
+    const title = String(b.title || "").trim().slice(0, 120);
+    const subject = String(b.subject || "").trim().slice(0, 60);
+    const body = String(b.body || "").trim().slice(0, 5000);
+    if (!title || !body) return json({ error: "اكتب عنوان الملخص ومحتواه" }, 400);
+    await env.DB.prepare("INSERT INTO notes (title, subject, body, created_at) VALUES (?, ?, ?, ?)")
+      .bind(title, subject, body, new Date().toISOString()).run();
+    return json({ ok: true });
+  }
+  if (path === "/api/discussions" && request.method === "GET") {
+    const session = await requireStudent(request, env);
+    if (!session) return json({ error: "سجّل الدخول أولاً" }, 401);
+    const { results } = await env.DB.prepare("SELECT id, message, created_at FROM discussions ORDER BY id DESC LIMIT 100").all();
+    return json({ items: results || [] });
+  }
+  if (path === "/api/discussions" && request.method === "POST") {
+    const session = await requireStudent(request, env);
+    if (!session) return json({ error: "سجّل الدخول أولاً" }, 401);
+    const b = await request.json().catch(() => ({}));
+    const message = String(b.message || "").trim().slice(0, 2000);
+    if (!message) return json({ error: "اكتب رسالتك أولاً" }, 400);
+    await env.DB.prepare("INSERT INTO discussions (message, created_at) VALUES (?, ?)")
+      .bind(message, new Date().toISOString()).run();
+    return json({ ok: true });
+  }
+  if (path === "/api/admin/login" && request.method === "POST") {
+    const b = await request.json().catch(() => ({}));
+    if (!env.ADMIN_PASSWORD) return json({ error: "لم يتم إعداد كلمة مرور المشرف بعد" }, 503);
+    if (String(b.password || "") !== env.ADMIN_PASSWORD) return json({ error: "كلمة مرور المشرف غير صحيحة" }, 401);
+    const token = await createSession(env, "admin");
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: { "content-type": "application/json", "set-cookie": setCookie(ADMIN_COOKIE, token), "cache-control": "no-store" }
+    });
+  }
+  if (path === "/api/admin/stats" && request.method === "GET") {
+    const admin = await getSession(request, env, "admin");
+    if (!admin) return json({ error: "غير مصرح" }, 401);
+    const now = Date.now();
+    const cutoff = new Date(now - 2 * 60 * 1000).toISOString();
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE role='student'").first();
+    const active = await env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE role='student' AND ended_at IS NULL AND last_seen >= ?").bind(cutoff).first();
+    const loggedOut = await env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE role='student' AND ended_at IS NOT NULL").first();
+    const notes = await env.DB.prepare("SELECT COUNT(*) AS n FROM notes").first();
+    const discussions = await env.DB.prepare("SELECT COUNT(*) AS n FROM discussions").first();
+    const recent = await env.DB.prepare("SELECT created_at, last_seen, ended_at FROM sessions WHERE role='student' ORDER BY created_at DESC LIMIT 20").all();
+    return json({
+      totalLogins: total?.n || 0,
+      activeSessions: active?.n || 0,
+      explicitLogouts: loggedOut?.n || 0,
+      notes: notes?.n || 0,
+      discussions: discussions?.n || 0,
+      recent: recent?.results || [],
+      note: "الجلسات التي تغلق المتصفح دون تسجيل خروج تُحسب غير نشطة بعد دقيقتين تقريباً، ولا يمكن معرفة الخروج الفعلي بدقة من المتصفح."
+    });
+  }
+  if (path === "/api/admin/logout" && request.method === "POST") {
+    const token = cookieValue(request, ADMIN_COOKIE);
+    if (token) {
+      const hash = await sha256(token);
+      await env.DB.prepare("UPDATE sessions SET ended_at = ?, last_seen = ? WHERE token_hash = ? AND ended_at IS NULL")
+        .bind(new Date().toISOString(), new Date().toISOString(), hash).run();
+    }
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: { "content-type": "application/json", "set-cookie": clearCookie(ADMIN_COOKIE), "cache-control": "no-store" }
+    });
+  }
+  return null;
+}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      try {
+        const response = await api(request, env);
+        return response || json({ error: "غير موجود" }, 404);
+      } catch (e) {
+        return json({ error: "حدث خطأ في الخادم" }, 500);
+      }
+    }
+    return env.ASSETS.fetch(request);
+  }
+};

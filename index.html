@@ -1,29 +1,108 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فصلي المثالي</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<title>فصلي المثالي | الصف الثالث الثانوي العلمي</title>
 <style>
-:root{--bg:#f3efe3;--card:#fffdf6;--ink:#123b40;--muted:#637b7c;--a:#08777b;--line:#d8e3df} [data-dark="1"]{--bg:#071f27;--card:#0d3039;--ink:#e8fbf8;--muted:#a7c5c3;--a:#18b9b4;--line:#28515a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,sans-serif}.wrap{max-width:950px;margin:auto;padding:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0001;animation:up .45s both}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:12px;align-items:center}.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#064d59,#13c7bf);display:grid;place-items:center;color:white;font-size:28px}.hero{background:linear-gradient(120deg,#064d59,#0b8585);color:white;padding:24px;border-radius:24px}.hero h1{margin:0 0 6px}.muted{color:var(--muted)}button{border:0;border-radius:12px;padding:11px 15px;background:var(--a);color:white;font-weight:bold;cursor:pointer}input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}textarea{min-height:90px}table{border-collapse:collapse;width:100%;min-width:650px}td,th{border:1px solid var(--line);padding:10px;text-align:center}th{background:#a9dce4;color:#123b40}td:first-child{background:#d8eef0;color:#123b40;font-weight:bold}.scroll{overflow:auto}.hidden{display:none!important}.err{color:#d44}.item{padding:12px 0;border-bottom:1px solid var(--line);white-space:pre-wrap}.center{text-align:center}@media(max-width:600px){.head{align-items:flex-start}}
-</style><body><main class="wrap">
-<section id="login" class="card center" style="max-width:430px;margin:8vh auto"><div class="logo" style="margin:auto">⚛</div><h1>فصلي المثالي</h1><p class="muted">الصف الثالث الثانوي العلمي</p><form id="lf"><input id="pw" type="password" placeholder="كلمة مرور الفصل" required><button>دخول إلى الفصل</button><p id="err" class="err"></p></form></section>
-<section id="app" class="hidden"><header class="head"><div class="brand"><div class="logo">⚛</div><div><b style="font-size:24px">فصلي المثالي</b><div class="muted">الصف الثالث الثانوي العلمي · 2026/2027</div></div></div><div><button id="theme">الوضع الليلي</button> <button id="out">خروج</button></div></header>
-<div class="hero"><h1>أهلاً بكم في فصلنا المثالي</h1><p>نتشارك المعرفة وننجح معاً.</p></div>
-<section class="card"><h3>📅 جدول الحصص الأسبوعي</h3><div class="scroll"><table><tr><th>اليوم</th><th>الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th><th>الخامسة</th><th>السادسة</th><th>السابعة</th></tr>
-<tr><td>الأحد</td><td>E</td><td>كيمياء</td><td>رياضيات</td><td>رياضيات</td><td>فيزياء</td><td>عربي</td><td>عربي</td></tr>
-<tr><td>الإثنين</td><td>رياضيات</td><td>فقه وحديث</td><td>أحياء</td><td>كيمياء</td><td>عربي</td><td>E</td><td>قرآن</td></tr>
-<tr><td>الثلاثاء</td><td>رياضيات</td><td>رياضيات</td><td>E</td><td>أحياء</td><td>إيمان</td><td>عربي</td><td>فيزياء</td></tr>
-<tr><td>الأربعاء</td><td>رياضيات</td><td>رياضيات</td><td>أحياء</td><td>كيمياء</td><td>عربي</td><td>E</td><td>سيرة</td></tr>
-<tr><td>الخميس</td><td>E</td><td>رياضيات</td><td>فيزياء</td><td>فيزياء</td><td>قرآن</td><td>—</td><td>—</td></tr></table></div></section>
-<div class="card"><h3>📚 الملخصات</h3><form id="nf"><input id="nt" placeholder="عنوان الملخص" required><select id="ns"><option>رياضيات</option><option>فيزياء</option><option>كيمياء</option><option>أحياء</option><option>عربي</option><option>إنجليزي</option><option>إسلامية</option><option>أخرى</option></select><textarea id="nc" placeholder="اكتب الملخص..." required></textarea><button>نشر الملخص</button></form><div id="notes"></div></div>
-<div class="card"><h3>💬 المناقشة الصفية</h3><form id="pf"><textarea id="pc" placeholder="اكتب سؤالاً أو فكرة للنقاش..." required></textarea><button>نشر المناقشة</button></form><div id="posts"></div></div><p class="center muted">فصلي المثالي · نتعلم معاً ونرتقي معاً</p></section></main>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#071b2b;--panel:#0d293b;--panel2:#12364a;--line:rgba(117,211,208,.16);--text:#eefafa;--muted:#9cb8c2;--teal:#42d6c5;--teal2:#8ce9dc;--gold:#d7c28a;--danger:#ff8d8d;--shadow:0 20px 60px #020d16aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#145064 0,transparent 40%),radial-gradient(ellipse at 0 80%,#0b3444 0,transparent 35%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--teal),#168d9a);display:grid;place-items:center;color:#05202a;font-weight:800;font-size:22px;box-shadow:0 8px 25px #42d6c544}.brand strong{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.tag{border:1px solid var(--line);padding:8px 13px;border-radius:30px;color:var(--teal2);font-size:12px}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(440px,100%);background:linear-gradient(145deg,#103247ee,#0a2233f5);border:1px solid #7de3d52b;border-radius:28px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}.login-card:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#42d6c51b;filter:blur(8px);top:-120px;left:-70px}.login-card>*{position:relative}.hero-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:25px;background:linear-gradient(145deg,#69e7d8,#16899a);display:grid;place-items:center;color:#05212c;font-size:36px;font-weight:700;box-shadow:0 12px 35px #42d6c533}.login-card h1{text-align:center;margin:0;font-size:29px}.sub{text-align:center;color:var(--muted);margin:8px 0 26px}.field{display:grid;gap:8px;margin:15px 0}.field label{font-size:13px;color:#c8e5e5}.field input,.field textarea,.field select{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#061b2a;color:var(--text);outline:none}.field input:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #42d6c51b}.primary{border:0;background:linear-gradient(100deg,#42d6c5,#54bfc9);color:#05212b;font-weight:700;padding:14px 18px;border-radius:13px;width:100%;box-shadow:0 8px 24px #42d6c522;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:17px}.error{color:var(--danger);font-size:13px;min-height:20px;text-align:center}
+.app{padding-bottom:50px}.welcome{padding:34px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:18px}.welcome h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px}.welcome p{margin:0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.ghost,.tab{border:1px solid var(--line);background:#0b2939;color:var(--teal2);border-radius:12px;padding:10px 14px}.ghost:hover,.tab.active{background:#164456;border-color:#42d6c577}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#103247dd,#0b2537f2);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 35px #020d1630}.card h2,.card h3{margin:0 0 14px}.card h2{font-size:19px}.muted{color:var(--muted)}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#071f30;border:1px solid var(--line);border-radius:15px;padding:16px}.stat b{display:block;font-size:25px;color:var(--teal);margin-top:5px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:720px;text-align:center;font-size:13px}th{background:#12394b;color:var(--teal2);font-weight:600}td,th{padding:13px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}tbody tr:hover{background:#ffffff08}td:first-child{font-weight:700;color:var(--teal2)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}.tab{font-size:13px}.item{padding:15px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item h3{font-size:15px;margin:0 0 6px}.item p{white-space:pre-wrap;color:#c4d9de;margin:0;font-size:14px;line-height:1.8}.item time{font-size:11px;color:var(--muted)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formrow .field{margin:7px 0}.adminbox{margin-top:35px;border-top:1px solid var(--line);padding-top:20px}.adminbox summary{color:var(--muted);cursor:pointer;font-size:12px}.adminbox .field{max-width:360px}.small{font-size:11px;color:var(--muted);line-height:1.7}.notice{border:1px solid #d7c28a44;background:#d7c28a0c;color:#e5d7ae;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.7}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d7fff7;color:#06313a;padding:11px 18px;border-radius:30px;box-shadow:var(--shadow);z-index:10}
+footer{text-align:center;color:#7897a3;font-size:12px;padding:35px 0 10px}
+@media(max-width:760px){.span-8,.span-4{grid-column:span 12}.welcome{align-items:start;flex-direction:column}.statrow{grid-template-columns:1fr 1fr}.login-card{padding:27px 22px}.top{padding:16px 0}.tag{display:none}}
+@media(max-width:400px){.statrow{grid-template-columns:1fr}.wrap{width:calc(100% - 22px)}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+ <div class="login-card">
+  <div class="hero-mark">⚛</div>
+  <h1>فصلي المثالي</h1>
+  <p class="sub">الصف الثالث الثانوي العلمي · 2026/2027</p>
+  <form id="loginForm">
+   <div class="field"><label for="username">اسم المستخدم</label><input id="username" autocomplete="username" placeholder="أدخل اسم المستخدم" required></div>
+   <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required></div>
+   <button class="primary" type="submit">دخول إلى الفصل <span>←</span></button>
+   <div id="loginError" class="error"></div>
+  </form>
+  <div class="hint">مساحة تعليمية تجمعنا على المعرفة والنجاح</div>
+ </div>
+</section>
+<main id="app" class="app hidden">
+ <div class="wrap">
+  <header class="top">
+   <div class="brand"><div class="logo">⚛</div><div><strong>فصلي المثالي</strong><small>الصف الثالث الثانوي العلمي · 2026/2027</small></div></div>
+   <div class="actions"><span class="tag">مساحة الفصل الخاصة</span><button class="ghost" id="logoutBtn">تسجيل الخروج</button></div>
+  </header>
+  <section class="welcome"><div><h1>أهلاً بكم في فصلنا المثالي ✦</h1><p>نتشارك المعرفة وننجح معاً.</p></div><div class="actions"><button class="ghost" id="adminToggle">لوحة المشرف</button></div></section>
+  <div class="grid">
+   <section class="card span-12">
+    <h2>📅 جدول الحصص الأسبوعي</h2>
+    <div class="table-wrap"><table><thead><tr><th>اليوم</th><th>الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th><th>الخامسة</th><th>السادسة</th><th>السابعة</th></tr></thead><tbody>
+     <tr><td>الأحد</td><td>E</td><td>كيمياء</td><td>رياضيات</td><td>رياضيات</td><td>فيزياء</td><td>عربي</td><td>عربي</td></tr>
+     <tr><td>الإثنين</td><td>رياضيات</td><td>فقه وحديث</td><td>أحياء</td><td>كيمياء</td><td>عربي</td><td>E</td><td>قرآن</td></tr>
+     <tr><td>الثلاثاء</td><td>رياضيات</td><td>رياضيات</td><td>E</td><td>أحياء</td><td>إيمان</td><td>عربي</td><td>فيزياء</td></tr>
+     <tr><td>الأربعاء</td><td>رياضيات</td><td>رياضيات</td><td>أحياء</td><td>كيمياء</td><td>عربي</td><td>E</td><td>سيرة</td></tr>
+     <tr><td>الخميس</td><td>E</td><td>رياضيات</td><td>فيزياء</td><td>فيزياء</td><td>قرآن</td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+   </section>
+   <section class="card span-8">
+    <h2>📚 مكتبة الملخصات</h2>
+    <form id="noteForm">
+     <div class="formrow"><div class="field"><label>عنوان الملخص</label><input id="noteTitle" maxlength="120" required placeholder="مثلاً: قوانين الحركة"></div><div class="field"><label>المادة</label><select id="noteSubject"><option>رياضيات</option><option>فيزياء</option><option>كيمياء</option><option>أحياء</option><option>عربي</option><option>إنجليزي</option><option>فقه وحديث</option><option>قرآن</option><option>أخرى</option></select></div></div>
+     <div class="field"><label>محتوى الملخص</label><textarea id="noteBody" rows="3" maxlength="5000" required placeholder="اكتب الملخص هنا..."></textarea></div><button class="primary" type="submit">نشر الملخص</button>
+    </form><div id="notesList"></div>
+   </section>
+   <section class="card span-4">
+    <h2>💬 المناقشة الصفية</h2>
+    <form id="discussionForm"><div class="field"><label>رسالتك أو سؤالك</label><textarea id="discussionMessage" rows="4" maxlength="2000" required placeholder="شارك زملاءك فكرة أو سؤالاً..."></textarea></div><button class="primary" type="submit">نشر المناقشة</button></form>
+    <div id="discussionsList"></div>
+   </section>
+   <section class="card span-12"><h2>📌 ميثاق الفصل</h2><p class="muted" style="line-height:1.9;margin:0">نحترم بعضنا، ونتعاون في التعلم، ونتحقق من المعلومات قبل نشرها. اجعل مشاركتك نافعة ولطيفة.</p></section>
+  </div>
+  <section id="adminPanel" class="card adminbox hidden">
+   <h2>🔐 لوحة المشرف</h2>
+   <div id="adminLogin">
+    <p class="muted">هذه اللوحة خاصة بالمشرف ولا تستخدم كلمة مرور دخول الطلاب.</p>
+    <form id="adminForm"><div class="field"><label>كلمة مرور المشرف</label><input id="adminPassword" type="password" required placeholder="كلمة مرور المشرف"></div><button class="primary" type="submit">فتح الإحصائيات</button><div id="adminError" class="error"></div></form>
+   </div>
+   <div id="adminStats" class="hidden"><div class="statrow">
+    <div class="stat"><span class="muted">إجمالي مرات الدخول</span><b id="totalLogins">0</b></div>
+    <div class="stat"><span class="muted">جلسات نشطة الآن</span><b id="activeSessions">0</b></div>
+    <div class="stat"><span class="muted">تسجيلات خروج صريحة</span><b id="explicitLogouts">0</b></div>
+    <div class="stat"><span class="muted">الملخصات المنشورة</span><b id="noteCount">0</b></div>
+    <div class="stat"><span class="muted">المناقشات المنشورة</span><b id="discussionCount">0</b></div>
+   </div><p id="statsNote" class="small"></p><button id="refreshStats" class="ghost">تحديث الإحصائيات</button><button id="adminLogout" class="ghost">إغلاق لوحة المشرف</button></div>
+  </section>
+  <footer>فصلي المثالي · نتعلم معاً ونرتقي معاً</footer>
+ </div>
+</main>
+<div id="toast" class="toast hidden"></div>
 <script>
-const $=x=>document.getElementById(x);let d={};async function api(path,method="GET",body){let r=await fetch("/api/"+path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});let x=await r.json();if(!r.ok)throw Error(x.error||"حدث خطأ");return x}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function load(){d=await api("data");$("notes").innerHTML=d.notes.map(x=>`<div class="item"><b>${esc(x.title)}</b> <small class="muted">${esc(x.subject)}</small><p>${esc(x.content)}</p></div>`).join("")||'<p class="muted">لا توجد ملخصات بعد.</p>';$("posts").innerHTML=d.posts.map(x=>`<div class="item">${esc(x.content)}</div>`).join("")||'<p class="muted">لا توجد مناقشات بعد.</p>'}
-function enter(){$("login").classList.add("hidden");$("app").classList.remove("hidden");load().catch(e=>alert(e.message))}
-$("lf").onsubmit=async e=>{e.preventDefault();try{await api("login","POST",{password:$("pw").value});enter()}catch(x){$("err").textContent=x.message}}
-$("out").onclick=async()=>{await api("logout","POST",{});$("app").classList.add("hidden");$("login").classList.remove("hidden")}
-$("nf").onsubmit=async e=>{e.preventDefault();try{await api("notes","POST",{title:$("nt").value,subject:$("ns").value,content:$("nc").value});e.target.reset();await load()}catch(x){alert(x.message)}}
-$("pf").onsubmit=async e=>{e.preventDefault();try{await api("posts","POST",{content:$("pc").value});e.target.reset();await load()}catch(x){alert(x.message)}}
-$("theme").onclick=()=>{let v=document.documentElement.getAttribute("data-dark")==="1"?"0":"1";document.documentElement.setAttribute("data-dark",v);localStorage.setItem("fasli-dark",v)}
-document.documentElement.setAttribute("data-dark",localStorage.getItem("fasli-dark")||"0");
-(async()=>{try{await api("data");enter()}catch{}})();
-</script></body></html>
+const $=id=>document.getElementById(id);
+async function api(path, data, method){const r=await fetch(path,{method:method||(data?'POST':'GET'),headers:data?{'content-type':'application/json'}:{},body:data?JSON.stringify(data):undefined,credentials:'same-origin'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'تعذر إكمال الطلب');return j}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function showApp(){ $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');loadNotes();loadDiscussions(); }
+function showLogin(){ $('app').classList.add('hidden');$('loginScreen').classList.remove('hidden'); }
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';try{await api('/api/login',{username:$('username').value.trim(),password:$('password').value});showApp()}catch(err){$('loginError').textContent=err.message}});
+$('logoutBtn').onclick=async()=>{try{await api('/api/logout',{});showLogin()}catch(e){toast(e.message)}};
+async function loadNotes(){try{const d=await api('/api/notes');$('notesList').innerHTML=d.items.map(x=>`<article class="item"><h3>${esc(x.title)} <span class="muted">· ${esc(x.subject||'عام')}</span></h3><p>${esc(x.body)}</p><time>${date(x.created_at)}</time></article>`).join('')||'<p class="muted small">لا توجد ملخصات بعد. كن أول من يشارك.</p>'}catch(e){}}
+async function loadDiscussions(){try{const d=await api('/api/discussions');$('discussionsList').innerHTML=d.items.map(x=>`<article class="item"><p>${esc(x.message)}</p><time>${date(x.created_at)}</time></article>`).join('')||'<p class="muted small">ابدأ أول نقاش في الفصل.</p>'}catch(e){}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function date(s){try{return new Date(s).toLocaleString('ar')}catch{return s}}
+$('noteForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/notes',{title:$('noteTitle').value,subject:$('noteSubject').value,body:$('noteBody').value});$('noteForm').reset();loadNotes();toast('تم نشر الملخص')}catch(err){toast(err.message)}};
+$('discussionForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/discussions',{message:$('discussionMessage').value});$('discussionForm').reset();loadDiscussions();toast('تم نشر المناقشة')}catch(err){toast(err.message)}};
+$('adminToggle').onclick=()=>$('adminPanel').classList.toggle('hidden');
+$('adminForm').onsubmit=async e=>{e.preventDefault();$('adminError').textContent='';try{await api('/api/admin/login',{password:$('adminPassword').value});$('adminLogin').classList.add('hidden');$('adminStats').classList.remove('hidden');await loadStats()}catch(err){$('adminError').textContent=err.message}};
+async function loadStats(){try{const s=await api('/api/admin/stats');$('totalLogins').textContent=s.totalLogins;$('activeSessions').textContent=s.activeSessions;$('explicitLogouts').textContent=s.explicitLogouts;$('noteCount').textContent=s.notes;$('discussionCount').textContent=s.discussions;$('statsNote').textContent=s.note}catch(e){$('adminError').textContent=e.message}}
+$('refreshStats').onclick=loadStats;
+$('adminLogout').onclick=async()=>{try{await api('/api/admin/logout',{});$('adminStats').classList.add('hidden');$('adminLogin').classList.remove('hidden');$('adminPassword').value=''}catch(e){}};
+async function heartbeat(){try{await api('/api/ping',{})}catch(e){showLogin()}}
+(async()=>{try{const s=await api('/api/me');if(s.authenticated)showApp()}catch(e){}})();
+setInterval(()=>{if(!$('app').classList.contains('hidden'))heartbeat()},45000);
+</script>
+</body></html>
