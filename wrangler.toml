@@ -9,4 +9,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "fasli-al-mathali-db"
-database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+database_id = "a1a81813-c33c-452e-88f8-e25038ef146b"
